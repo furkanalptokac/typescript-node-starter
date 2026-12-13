@@ -13,14 +13,22 @@
     "build": "pnpm clean && tsc -p tsconfig.build.json",
     "start": "node --enable-source-maps dist/index.js",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "knip": "knip",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
+    "knip": "6.55.0",
+    "lefthook": "2.3.2",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   }
