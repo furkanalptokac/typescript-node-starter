@@ -1,8 +1,3 @@
-export const logger = (text: string) => {
-  const log = `Hello, ${text}.`;
-  console.log(log);
+import { greeting } from './greeting.ts';
 
-  return log;
-};
-
-logger('TypeScript');
+console.log(greeting('TypeScript'));
