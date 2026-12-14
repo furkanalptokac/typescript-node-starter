@@ -23,6 +23,7 @@
     "dev": "node --conditions=development --env-file-if-exists=.env --watch src/index.ts",
     "build": "pnpm clean && tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=.env --enable-source-maps dist/index.js",
+    "verify": "pnpm check && pnpm typecheck && pnpm knip && pnpm test:coverage && pnpm build && node --check dist/index.js",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --assist-enabled=false .",
     "format": "biome format --write .",

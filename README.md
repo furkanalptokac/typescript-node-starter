@@ -51,6 +51,7 @@ lefthook.yml           Local Git hooks
 | Command              | Purpose                                            |
 | -------------------- | -------------------------------------------------- |
 | `pnpm dev`           | Run the TypeScript entry point in watch mode       |
+| `pnpm verify`        | Run all checks, test coverage, and the build       |
 | `pnpm typecheck`     | Check types without emitting files                 |
 | `pnpm lint`          | Check lint rules and formatting                    |
 | `pnpm format`        | Format files in place                              |
