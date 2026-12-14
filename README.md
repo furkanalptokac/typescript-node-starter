@@ -97,7 +97,7 @@ For the example, deploy `dist/` and `package.json` together and run `node --enab
 
 ## Continuous integration
 
-GitHub Actions runs a frozen install and `pnpm verify` on pull requests and pushes to `main`. The workflow also supports manual runs.
+GitHub Actions runs a frozen install and `pnpm verify` on Linux, macOS, and Windows for pull requests and pushes to `main`. The workflow also supports manual runs.
 
 Dependabot checks pnpm packages and GitHub Actions weekly, grouping minor and patch upgrades. Deployment is left to the project.
 
