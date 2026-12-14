@@ -1,3 +1,4 @@
 import { greeting } from './greeting.ts';
 
-console.log(greeting('TypeScript'));
+const { GREETING_NAME = 'TypeScript' } = process.env;
+console.log(greeting(GREETING_NAME));

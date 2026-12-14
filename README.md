@@ -24,6 +24,10 @@ The example prints `Hello, TypeScript.` and waits for changes. Edit [`src/greeti
 
 For a new project, update the package name, version, and CI badge URL. Replace the example function and its test together.
 
+## Environment
+
+`pnpm dev` and `pnpm start` use Node's built-in `--env-file-if-exists=.env`. The file is optional. Copy [`.env.example`](.env.example) to `.env` for local overrides. Existing environment variables take precedence. Keep secrets out of the example file.
+
 ## Project layout
 
 ```text
