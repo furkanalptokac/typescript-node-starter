@@ -26,11 +26,4 @@ jobs:
           node-version-file: .nvmrc
           cache: true
           require-lockfile: true
-      - run: pnpm check
-      - run: pnpm typecheck
-      - run: pnpm knip
-      - run: pnpm test:coverage
-      - run: pnpm build
-      - name: Smoke test the compiled entry point
-        run: pnpm start
-        timeout-minutes: 1
+      - run: pnpm verify

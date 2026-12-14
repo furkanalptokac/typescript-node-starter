@@ -81,7 +81,7 @@ import { greeting } from '#src/greeting';
 
 ## Testing and Git hooks
 
-Keep entry point side effects in `src/index.ts` and import application logic directly in tests. Vitest measures coverage for TypeScript files in `src/` except the entry point. CI runs the compiled entry point separately.
+Keep entry point side effects in `src/index.ts` and import application logic directly in tests. Vitest measures coverage for TypeScript files in `src/` except the entry point. Verification checks the syntax of the compiled entry point without starting the application, so servers and workers can run indefinitely outside CI.
 
 In a local Git checkout, `pnpm install` sets up Lefthook automatically. Pre-commit checks staged files with Biome. Pre-push runs type checking and tests in parallel. Run `pnpm exec lefthook install` to reinstall the hooks if needed.
 
@@ -97,7 +97,7 @@ For the example, deploy `dist/` and `package.json` together and run `node --enab
 
 ## Continuous integration
 
-GitHub Actions runs a frozen install, Biome, TypeScript, Knip, tests with coverage, a production build, and a smoke test on pull requests and pushes to `main`. The workflow also supports manual runs. If your entry point starts a long-running service, replace the smoke test with a readiness check and shut down the service afterward.
+GitHub Actions runs a frozen install and `pnpm verify` on pull requests and pushes to `main`. The workflow also supports manual runs.
 
 Dependabot checks pnpm packages and GitHub Actions weekly, grouping minor and patch upgrades. Deployment is left to the project.
 
