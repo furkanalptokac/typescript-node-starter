@@ -20,6 +20,7 @@
     ]
   },
   "scripts": {
+    "setup:project": "node scripts/setup-project.mjs",
     "dev": "node --conditions=development --env-file-if-exists=.env --watch src/index.ts",
     "build": "pnpm clean && tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=.env --enable-source-maps dist/index.js",

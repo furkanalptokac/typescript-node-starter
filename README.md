@@ -22,7 +22,11 @@ Skip the first two commands if you already have the tools installed. If you use 
 
 The example prints `Hello, TypeScript.` and waits for changes. Edit [`src/greeting.ts`](src/greeting.ts) to see Node restart. Press Ctrl+C to stop.
 
-For a new project, update the package name, version, and CI badge URL. Replace the example function and its test together.
+## Make it your own
+
+Run `pnpm setup:project` in a fresh Git checkout. Enter a package name, description, author, and optional GitHub repository (`owner/name`). The script sets the initial version to `0.1.0`, updates the README and CI badge, and leaves your Git remote unchanged.
+
+You can keep the example or replace it with an empty entry point and reset `.env.example`. The script checks for uncommitted changes before removing the example. It can also remove its own file and command. Run `pnpm verify` afterward.
 
 ## Environment
 
@@ -36,6 +40,8 @@ src/
   greeting.ts          Example application logic
 test/
   greeting.test.ts     Example unit test
+  biome.test.ts        Biome plugin regression tests
+  imports.test.ts      Source alias resolution
 tsconfig.json          Strict type checks for source, tests, and Vitest config
 tsconfig.build.json    Production compilation from src/ to dist/
 vitest.config.ts       Test coverage settings
@@ -93,7 +99,7 @@ pnpm build
 pnpm start
 ```
 
-For the example, deploy `dist/` and `package.json` together and run `node --enable-source-maps dist/index.js` on Node.js 26. If you add runtime dependencies, install them in the deployment environment as well.
+Deploy `dist/` and `package.json` together and run `node --enable-source-maps dist/index.js` on Node.js 26. If you add runtime dependencies, install them in the deployment environment as well.
 
 ## Continuous integration
 
