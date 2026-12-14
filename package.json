@@ -8,12 +8,17 @@
   "engines": {
     "node": ">=26.0.0"
   },
+  "knip": {
+    "ignoreFiles": [
+      "biome/formatting.js"
+    ]
+  },
   "scripts": {
     "dev": "node --watch src/index.ts",
     "build": "pnpm clean && tsc -p tsconfig.build.json",
     "start": "node --enable-source-maps dist/index.js",
     "typecheck": "tsc --noEmit",
-    "lint": "biome lint .",
+    "lint": "biome check --assist-enabled=false .",
     "format": "biome format --write .",
     "check": "biome check .",
     "fix": "biome check --write .",

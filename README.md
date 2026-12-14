@@ -48,7 +48,7 @@ lefthook.yml           Local Git hooks
 | -------------------- | -------------------------------------------------- |
 | `pnpm dev`           | Run the TypeScript entry point in watch mode       |
 | `pnpm typecheck`     | Check types without emitting files                 |
-| `pnpm lint`          | Run Biome lint rules                               |
+| `pnpm lint`          | Check lint rules and formatting                    |
 | `pnpm format`        | Format files in place                              |
 | `pnpm check`         | Check lint rules, formatting, and import order     |
 | `pnpm fix`           | Apply formatting and safe Biome fixes              |
@@ -61,6 +61,10 @@ lefthook.yml           Local Git hooks
 | `pnpm start`         | Run the compiled application                       |
 
 ## Writing TypeScript
+
+The [local Biome plugin](biome/formatting.js) flags excess blank lines, missing semicolons on common statements, and unnecessary double quotes while you type in an editor with Biome support.
+
+Biome uses two spaces, an 80-column print width, single quotes, semicolons, spaces inside object braces, and ES5 trailing commas. Run `pnpm lint` to check formatting and lint rules or `pnpm format` to format files. Unused imports, variables and parameters, explicit `any`, `var`, and `@ts-ignore` are errors. Prefix intentionally unused parameters with `_`. Console output is allowed.
 
 Node runs [erasable TypeScript](https://nodejs.org/api/typescript.html) in development. It strips types without reading `tsconfig.json` or checking types. Run `pnpm typecheck` to catch type errors. The compiler enforces `erasableSyntaxOnly` so features that require JavaScript generation, such as enums and constructor parameter properties, fail the check.
 
