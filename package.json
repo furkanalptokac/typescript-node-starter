@@ -8,13 +8,19 @@
   "engines": {
     "node": ">=26.0.0"
   },
+  "imports": {
+    "#src/*": {
+      "development": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
+  },
   "knip": {
     "ignoreFiles": [
       "biome/formatting.js"
     ]
   },
   "scripts": {
-    "dev": "node --env-file-if-exists=.env --watch src/index.ts",
+    "dev": "node --conditions=development --env-file-if-exists=.env --watch src/index.ts",
     "build": "pnpm clean && tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=.env --enable-source-maps dist/index.js",
     "typecheck": "tsc --noEmit",

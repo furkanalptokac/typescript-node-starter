@@ -72,10 +72,10 @@ Biome uses two spaces, an 80-column print width, single quotes, semicolons, spac
 
 Node runs [erasable TypeScript](https://nodejs.org/api/typescript.html) in development. It strips types without reading `tsconfig.json` or checking types. Run `pnpm typecheck` to catch type errors. The compiler enforces `erasableSyntaxOnly` so features that require JavaScript generation, such as enums and constructor parameter properties, fail the check.
 
-Use explicit `.ts` extensions for relative imports and `import type` for types. The compiler rewrites relative extensions to `.js` during the build.
+Use `#src/` without a file extension for imports from `src/`. Node resolves the same specifier to TypeScript in development and to JavaScript in `dist/` after a build. For one-off source runs, use `node --conditions=development src/index.ts`. Relative imports still need explicit `.ts` extensions. Use `import type` for types.
 
 ```ts
-import { greeting } from './greeting.ts';
+import { greeting } from '#src/greeting';
 ```
 
 ## Testing and Git hooks
